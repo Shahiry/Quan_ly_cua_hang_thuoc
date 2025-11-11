@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="600" prefWidth="900" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="MainController">
+
+    <top>
+        <HBox alignment="CENTER" spacing="10">
+            <padding><Insets bottom="15" left="10" right="10" top="15" /></padding>
+            <Label style="-fx-font-size: 22px; -fx-font-weight: bold;" text="QUẢN LÝ THUỐC" />
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="20">
+            <padding><Insets bottom="20" left="20" right="20" top="20" /></padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label text="Tìm kiếm:" />
+                <TextField fx:id="txtSearch" prefWidth="250" promptText="Nhập tên hoặc mã thuốc..." />
+                <Button fx:id="btnSearch" text="Tìm" />
+            </HBox>
+
+            <TableView fx:id="Bang" editable="true" onSort="#handleClick" prefHeight="300" tableMenuButtonVisible="true">
+                <columns>
+                    <TableColumn fx:id="colId" prefWidth="100" text="Mã thuốc" />
+                    <TableColumn fx:id="colName" prefWidth="180" text="Tên thuốc" />
+                    <TableColumn fx:id="colUnit" prefWidth="100" text="Đơn vị" />
+                    <TableColumn fx:id="colPrice" prefWidth="150" text="Giá bán" />
+                    <TableColumn fx:id="colQuantity" prefWidth="150" text="Số lượng tồn kho" />
+                    <TableColumn fx:id="colExpiry" prefWidth="150" text="Hạn dùng" />
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER" spacing="20">
+            <padding><Insets bottom="10" left="10" right="10" top="10" /></padding>
+            <Button fx:id="ThemThuocMoi" onAction="#handleClick" prefWidth="100" text="Thêm" />
+            <Button fx:id="btnDelete" onAction="#xoa" prefWidth="100" text="Xóa" />
+            <Button onAction="#add" prefWidth="100" text="Làm mới" />
+            <Button fx:id="Main" onAction="#handleClick" prefWidth="100" text="Hủy" />
+        </HBox>
+    </bottom>
+</BorderPane>

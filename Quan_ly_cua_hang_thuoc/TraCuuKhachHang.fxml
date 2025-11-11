@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="MainController">
+    <top>
+        <MenuBar BorderPane.alignment="CENTER">
+            <menus>
+                <Menu text="Hệ thống">
+                    <items>
+                        <MenuItem text="Thoát" />
+                    </items>
+                </Menu>
+                <Menu text="Quản lý">
+                    <items>
+                        <MenuItem text="Khách hàng" />
+                        <MenuItem text="Sản phẩm" />
+                    </items>
+                </Menu>
+                <Menu text="Thống kê">
+                    <items>
+                        <MenuItem text="Doanh thu" />
+                    </items>
+                </Menu>
+                <Menu text="Trợ giúp">
+                    <items>
+                        <MenuItem text="Giới thiệu" />
+                    </items>
+                </Menu>
+            </menus>
+        </MenuBar>
+    </top>
+
+    <center>
+        <VBox prefHeight="481.0" prefWidth="719.0" spacing="15" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets bottom="20" left="20" right="20" top="20" />
+            </padding>
+
+            <!-- Ô tìm kiếm -->
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label text="Tìm kiếm khách hàng:" />
+                <TextField prefWidth="250" promptText="Nhập tên hoặc SĐT" />
+                <Button text="Tìm" />
+            </HBox>
+
+            <!-- Chia đôi: Thông tin KH + Lịch sử mua -->
+            <SplitPane prefHeight="400">
+
+                <!-- === PHẦN PHẢI: Lịch sử mua hàng === -->
+                <VBox spacing="10">
+                    <Label style="-fx-font-weight: bold; -fx-font-size: 16;" text="Lịch sử mua hàng" />
+                    <TableView prefHeight="300">
+                        <columns>
+                            <TableColumn prefWidth="40" text="STT">
+                            </TableColumn>
+                            <TableColumn prefWidth="230" text="Mã hóa đơn">
+                            </TableColumn>
+                            <TableColumn prefWidth="185" text="Ngày bán">
+                            </TableColumn>
+                            <TableColumn prefWidth="220" text="Tổng tiền (VNĐ)">
+                            </TableColumn>
+                        </columns>
+
+                    </TableView>
+                </VBox>
+            </SplitPane>
+         <HBox alignment="CENTER_RIGHT">
+            <padding>
+                <Insets top="10" />
+            </padding>
+            <Button fx:id="Main" onAction="#handleClick" prefHeight="30.0" prefWidth="69.0" text="Hủy" />
+        </HBox>
+        </VBox>
+    </center>
+</BorderPane>
